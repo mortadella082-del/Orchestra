@@ -2,7 +2,7 @@
 
 I tuoi agenti AI, in un villaggio sul tuo computer. / Your AI agents, in a village on your computer.
 
-- **Sito / Website:** https://mortadella082-del.github.io/beanpoles
+- **Sito / Website:** [https://mortadella082-del.github.io/beanpoles](https://mortadella082-del.github.io/Orchestra)
 - **Download (Windows, macOS):** [ultima versione / latest release](https://github.com/mortadella082-del/beanpoles/releases/latest)
 
 Questo repository contiene solo il sito e gli installer. Orchestra è software proprietario: vedi la [licenza d'uso](sito/LICENSE.md).
