@@ -3,7 +3,7 @@
 
 // ---------------------------------------------------------------- da compilare quando Polar è pronto
 const CONFIG = {
-  repo: "mortadella082-del/beanpoles",              // repository pubblico: da qui vengono le Release
+  repo: "mortadella082-del/Orchestra",              // repository pubblico: da qui vengono le Release
   checkout: { mese: "", anno: "" }                  // link di checkout Polar (vuoti = "In arrivo", senza link)
 };
 
@@ -12,89 +12,18 @@ const $ = (s, d = document) => d.querySelector(s);
 const $$ = (s, d = document) => [...d.querySelectorAll(s)];
 gsap.registerPlugin(ScrollTrigger);
 
-/* ---------------------------------------------------------------- lingua (IT nel markup, EN qui) */
+/* ---------------------------------------------------------------- lingua: una pagina per lingua (strumenti/sito_en.py) */
 
-const EN = {
-  "loader": "Loading…",
-  "nav.flusso": "How it works", "nav.prezzi": "Pricing", "nav.faq": "FAQ",
-  "cta.scarica": "Download free", "cta.inizia": "Download free",
-  "hero.titolo": "Direct<br>your agents",
-  "hero.sotto": "Claude, Ollama, OpenCode and the other models you already have work together, like a village. On your computer.",
-  "hero.nota": "Windows · macOS · works offline",
-  "flusso.titolo": "How a team works",
-  "frase": "Mix <span class=\"slot\"></span> your models, they explore <span class=\"slot\"></span>, build together <span class=\"slot\"></span>, check each other <span class=\"slot\"></span> and hand you the result <span class=\"slot\"></span>.",
-  "p1.t": "The task goes to the right model", "p1.d": "A 0–10 weight picks the cheapest model that won't get it wrong. Two failures? It moves one step up.",
-  "p2.t": "Finds your models by itself", "p2.d": "Subscriptions, API keys and local models (Ollama, LM Studio): it detects them and puts them in the drawer.",
-  "p3.t": "Your data stays yours", "p3.d": "It runs on your computer, in the folder you choose, with no cloud of ours. Keys never leave.",
-  "p4.t": "No surprise actions", "p4.d": "Every launch goes through a confirmation that says what will happen. It only stops processes it started.",
-  "dl.occhiello": "Download", "dl.titolo": "Download it and try it now.",
-  "dl.sotto": "Free to start, no sign-up. It updates itself with every new version.",
-  "dl.win": "Windows 10 and 11 · .exe installer", "dl.mac": "Pick your Mac · .dmg", "dl.arm": "Apple Silicon (M1–M4)", "dl.chip": "Not sure which? Menu Apple → “About This Mac”: “Chip Apple M…” or “Processor Intel”.", "dl.scarica": "Download",
-  "dl.intel": "Intel Mac", "dl.avviso.t": "A security warning on first launch?",
-  "dl.avviso.d": "That's normal for independent apps that aren't signed yet. <b>Windows:</b> “More info” → “Run anyway”. <b>macOS:</b> right-click the app → “Open” → “Open”. Every file has its SHA-256 fingerprint on the release page.",
-  "pr.occhiello": "Pricing", "pr.titolo": "Start free. Go Pro when the village grows.",
-  "pr.mese": "Monthly", "pr.anno": "Yearly", "pr.risparmio": "−26%",
-  "pr.free.n": "Free", "pr.free.s": "To get to know the village.",
-  "pr.free.1": "Up to <b>3 agents</b> active", "pr.free.2": "<b>2 tasks</b> a day",
-  "pr.free.3": "3D village, Data Flow and the Mix", "pr.free.4": "Automatic updates", "pr.free.cta": "Download free",
-  "pr.pro.badge": "Complete", "pr.anno.per": "/year", "pr.mese.per": "/month",
-  "pr.pro.s.anno": "Just €7.42 a month, billed once a year.", "pr.pro.s.mese": "Billed monthly, cancel anytime.",
-  "pr.pro.1": "<b>Unlimited agents</b>", "pr.pro.2": "<b>Unlimited tasks</b>",
-  "pr.pro.3": "Team tasks with every model", "pr.pro.4": "License key for your computers",
-  "pr.pro.cta": "Go Pro", "pr.presto": "Coming soon",
-  "faq.titolo": "Questions",
-  "faq.1.d": "Do I need subscriptions or API keys?",
-  "faq.1.r": "You use what you already have: a Claude Code subscription, an API key, or free models on your PC with Ollama or LM Studio. With no model at all, Orchestra prepares the prompts for you to paste by hand.",
-  "faq.2.d": "Do my files end up on your server?",
-  "faq.2.r": "No. Orchestra runs on your computer. Internet is only needed by the models you choose, to check for updates and to activate the Pro key.",
-  "obs.etichetta": "Optional, but recommended", "obs.titolo": "Connect Obsidian and your agents remember.",
-  "obs.sotto": "Orchestra works on its own too, in any folder. With a vault from Obsidian, a free notes app, yesterday's work helps tomorrow's.",
-  "obs.scarica": "Download Obsidian",
-  "obs.1.t": "Second brain", "obs.1.d": "Agents collect what they learn in linked notes. You browse and correct them.",
-  "obs.2.t": "Memory per project", "obs.2.d": "Each folder keeps its own decisions and open points. The next task starts from there, not from zero.",
-  "obs.3.t": "One notebook for the team", "obs.3.d": "Everyone reads the same memory, the lead updates it at the end. It all stays on your PC.",
-  "faq.6.d": "Do I need Obsidian?",
-  "faq.6.r": "No. Orchestra works in any folder and notes are plain text files. We recommend it because a vault gives your agents a memory for each project, and Obsidian makes it easy to browse. It's a free app, independent from us: you can connect it later too.",
-  "faq.3.d": "How do I activate Pro?",
-  "faq.3.r": "After purchase you get a key by email. In the app press “Free” at the top and paste it: it activates in seconds and then works offline too.",
-  "faq.4.d": "Can I use it on more than one computer?",
-  "faq.4.r": "Yes, the key works on your computers up to the limit shown at purchase. To move it, deactivate it from the app on the old PC.",
-  "faq.5.d": "What happens if I cancel?",
-  "faq.5.r": "Pro stays active until the end of the paid period, then the app goes back to the free plan. Your data and settings stay where they are.",
-  "piede.licenza": "License", "piede.versioni": "All versions",
-  "meta.titolo": "Orchestra — your AI agents, in a village",
-  "meta.desc": "Orchestra makes Claude, Ollama, OpenCode and the other models you already have work together, like a village on your PC. Free to start, Windows and macOS."
-};
-const IT_EXTRA = {
-  "pr.mese.per": "/mese", "pr.pro.s.mese": "Fatturati ogni mese, disdici quando vuoi.",
-  "pr.presto": "In arrivo", "dl.intel": "Mac Intel", "dl.arm": "Apple Silicon (M1–M4)", "dl.mac": "Scegli il tuo Mac · .dmg", "dl.chip": "Non sai quale hai? Menu Apple → «Informazioni su questo Mac»: «Chip Apple M…» o «Processore Intel».",
-  "meta.titolo": document.title, "meta.desc": $('meta[name="description"]').content
-};
-const IT = { ...IT_EXTRA };
-$$("[data-t]").forEach((e) => { IT[e.dataset.t] ??= e.textContent; });
-$$("[data-t-html]").forEach((e) => { IT[e.dataset.tHtml] ??= e.innerHTML; });
-$$("[data-t-aria]").forEach((e) => { IT[e.dataset.tAria] ??= e.getAttribute("aria-label"); });
-window.BeanT = (k) => T(k);
-const T = (k) => (document.documentElement.lang === "en" ? EN : IT)[k] ?? IT[k] ?? k;
-
-function applicaLingua(l) {
-  document.documentElement.lang = l;
-  localStorage.setItem("bp-lingua", l);
-  $$("[data-t]").forEach((e) => { e.textContent = T(e.dataset.t); });
-  $$("[data-t-html]").forEach((e) => { e.innerHTML = T(e.dataset.tHtml); });
-  $$("[data-t-alt]").forEach((e) => { e.alt = T(e.dataset.tAlt); });
-  $$("[data-t-aria]").forEach((e) => { e.setAttribute("aria-label", T(e.dataset.tAria)); });
-  document.title = T("meta.titolo");
-  $('meta[name="description"]').content = T("meta.desc");
-  Tessere.riaggancia();   // la frase è stata riscritta: le tessere tornano nei nuovi spazi
-  Prezzi.disegna();
-  Download.disegna();
-  ScrollTrigger.refresh();
-}
-$("#lingua").addEventListener("click", () => applicaLingua(document.documentElement.lang === "en" ? "it" : "en"));
-
-/* ---------------------------------------------------------------- header compatto */
-
+const INGLESE = document.documentElement.lang === "en";
+// solo i testi che cambiano mentre si usa la pagina: gli altri sono nel markup
+const T = (k) => ({
+  "pr.anno.per": ["/anno", "/year"], "pr.mese.per": ["/mese", "/month"],
+  "pr.pro.s.anno": ["Pari a €7,42 al mese, fatturati una volta l'anno.", "Just €7.42 a month, billed once a year."],
+  "pr.pro.s.mese": ["Fatturati ogni mese, disdici quando vuoi.", "Billed monthly, cancel anytime."],
+  "pr.pro.cta": ["Passa a Pro", "Go Pro"], "pr.presto": ["In arrivo", "Coming soon"]
+})[k][+INGLESE];
+// chi ha il browser nell'altra lingua riceve un invito, mai un salto automatico: i motori di ricerca vedrebbero una pagina sola
+if ((navigator.language || "it").startsWith("it") === INGLESE) $("#altra-lingua").hidden = false;
 
 /* ---------------------------------------------------------------- tessere: 5 animazioni procedurali */
 
@@ -267,10 +196,7 @@ const Tessere = (() => {
     requestAnimationFrame(ciclo);
   }
 
-  // la lingua riscrive la frase: le tessere passano nei nuovi spazi
-  function riaggancia() { $$("#frase .slot").forEach((slot, i) => tessere[i] && slot.appendChild(tessere[i].el)); }
-
-  return { crea, riaggancia, get elementi() { return tessere.map((t) => t.el); } };
+  return { crea, get elementi() { return tessere.map((t) => t.el); } };
 })();
 
 /* ---------------------------------------------------------------- fili: dal Miscuglio alla frase */
@@ -547,6 +473,5 @@ Fili.avvia();
 Prezzi.disegna();
 Download.carica();
 Download.obsidian();
-if (document.documentElement.lang === "en") applicaLingua("en");
 rivelazioni();
 loader();

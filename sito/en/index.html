@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orchestra: run Claude, Ollama and other AI agents as a team</title>
+  <meta name="description" content="Free app for Windows and macOS that makes Claude, Ollama, OpenCode and the AI models you already have work as a team. Runs on your PC, no sign-up.">
+  <link rel="canonical" href="https://mortadella082-del.github.io/Orchestra/en/">
+  <link rel="alternate" hreflang="it" href="https://mortadella082-del.github.io/Orchestra/">
+  <link rel="alternate" hreflang="en" href="https://mortadella082-del.github.io/Orchestra/en/">
+  <link rel="alternate" hreflang="x-default" href="https://mortadella082-del.github.io/Orchestra/en/">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orchestra">
+  <meta property="og:url" content="https://mortadella082-del.github.io/Orchestra/en/">
+  <meta property="og:title" content="Orchestra: run Claude, Ollama and other AI agents as a team">
+  <meta property="og:description" content="Free app for Windows and macOS that makes Claude, Ollama, OpenCode and the AI models you already have work as a team. Runs on your PC, no sign-up.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:image" content="https://mortadella082-del.github.io/Orchestra/img/social-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "name": "Orchestra", "url": "https://mortadella082-del.github.io/Orchestra/" },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Orchestra",
+        "description": "Free app for Windows and macOS that makes Claude, Ollama, OpenCode and the AI models you already have work as a team. Runs on your PC, no sign-up.",
+        "url": "https://mortadella082-del.github.io/Orchestra/",
+        "inLanguage": "en",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS",
+        "downloadUrl": "https://github.com/mortadella082-del/Orchestra/releases/latest",
+        "screenshot": "https://mortadella082-del.github.io/Orchestra/img/app-en.webp",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../stile.css">
+  <script>
+    // prima del primo disegno: movimento ridotto, velo di caricamento
+    (function () {
+      var h = document.documentElement;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("ridotto");
+      else {
+        h.classList.add("carica");   // la pagina resta sotto il velo del caricamento finché pagina.js non lo toglie
+        setTimeout(function () { h.classList.remove("carica"); var v = document.getElementById("loader"); if (v) v.remove(); }, 7000);   // rete sorda: si entra comunque
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="altra-lingua" id="altra-lingua" href="../" hreflang="it" lang="it" hidden>Leggi questa pagina in italiano</a>
+
+  <!-- Caricamento: copre la pagina; il Miscuglio è quello dell'hero, sta sopra a questo velo -->
+  <div id="loader" class="loader" aria-hidden="true"><p data-t="loader">Loading…</p></div>
+
+  <!-- Header: due pillole fluttuanti -->
+  <header class="testata" id="testata">
+    <nav class="pillola pillola-sx" aria-label="Main">
+      <a class="marchio" href="#hero">Orchestra</a>
+      <ul class="menu">
+        <li><a href="#flusso" data-t="nav.flusso">How it works</a></li>
+        <li><a href="#prezzi" data-t="nav.prezzi">Pricing</a></li>
+        <li><a href="#faq" data-t="nav.faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="pillola pillola-dx">
+      <a class="lingua" href="../" hreflang="it" aria-label="Leggi in italiano"><b data-l="it">IT</b><span>·</span><b data-l="en">EN</b></a>
+      <a class="chip" href="#download" data-t="cta.scarica">Download free</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="fili" id="fili" aria-hidden="true"><svg class="fili-dietro"></svg><svg class="fili-davanti"></svg></div>
+    <!-- 1. Hero -->
+    <section class="hero" id="hero">
+      <canvas id="miscuglio" class="miscuglio" aria-hidden="true"></canvas>
+      <div class="hero-contenuto">
+        <h1 class="titolone"><span class="maschera"><span class="riga" data-t-html="hero.titolo">Direct<br>your agents</span></span></h1>
+        <div class="hero-col">
+          <p class="sottotitolo" data-t="hero.sotto">Claude, Ollama, OpenCode and the other models you already have work together, in one mix. On your computer.</p>
+          <a class="bottone" href="#download"><span data-t="cta.inizia">Download free</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg></a>
+          <p class="hero-nota" data-t="hero.nota">Windows · macOS · 2 days with everything unlocked</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. I fili del Miscuglio scendono e si condensano nelle tessere della frase -->
+    <section class="flusso" id="flusso" aria-labelledby="flusso-titolo">
+      <h2 class="visivo-nascosto" id="flusso-titolo" data-t="flusso.titolo">How a team works</h2>
+      <p class="frase" id="frase" data-t-html="frase">Mix <span class="slot"></span> your models, they explore <span class="slot"></span>, build together <span class="slot"></span>, check each other <span class="slot"></span> and hand you the result <span class="slot"></span>.</p>
+      <ul class="punti">
+        <li class="rivela"><b data-t="p1.t">The task goes to the right model</b><span data-t="p1.d">A 0–10 weight picks the cheapest model that won't get it wrong. Two failures? It moves one step up.</span></li>
+        <li class="rivela"><b data-t="p2.t">Finds your models by itself</b><span data-t="p2.d">Subscriptions, API keys and local models (Ollama, LM Studio): it detects them and puts them in the drawer.</span></li>
+        <li class="rivela"><b data-t="p3.t">Your data stays yours</b><span data-t="p3.d">It runs on your computer, in the folder you choose, with no cloud of ours. Keys never leave.</span></li>
+        <li class="rivela"><b data-t="p4.t">No surprise actions</b><span data-t="p4.d">Every launch goes through a confirmation that says what will happen. It only stops processes it started.</span></li>
+      </ul>
+      <figure class="vetrina rivela">
+        <img src="../img/app-en.webp" width="1440" height="900" loading="lazy" alt="The main Orchestra window: tasks, the agents' Data Flow and the team">
+        <figcaption data-t="vetrina.didascalia">Data Flow: who is working, on what, and what each agent hands to the next. Here with simulated traffic.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. Download -->
+    <section class="download" id="download" aria-labelledby="download-titolo">
+      <header class="sezione-testa">
+        <p class="occhiello" data-t="dl.occhiello">Download</p>
+        <h2 id="download-titolo" data-t="dl.titolo">Download it and try it now.</h2>
+        <p class="sezione-sotto" data-t="dl.sotto">Free to start, no sign-up. It updates itself with every new version.</p>
+      </header>
+      <div class="dl-griglia">
+        <a class="dl-carta" id="dl-win" href="https://github.com/mortadella082-del/Orchestra/releases/latest" data-os="win">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          <span class="dl-nome">Windows</span><span class="dl-det" data-t="dl.win">Windows 10 and 11 · .exe installer</span>
+          <span class="dl-azione"><span data-t="dl.scarica">Download</span> <span class="dl-versione"></span></span>
+        </a>
+        <div class="dl-carta" id="dl-mac" data-os="mac">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+          <span class="dl-nome">macOS</span><span class="dl-det" data-t="dl.mac">Pick your Mac · .dmg</span>
+          <div class="dl-azioni">
+            <a class="dl-azione" id="dl-mac-arm" href="https://github.com/mortadella082-del/Orchestra/releases/latest"><span data-t="dl.arm">Apple Silicon (M1–M4)</span> <span class="dl-versione"></span></a>
+            <a class="dl-azione" id="dl-mac-intel" href="https://github.com/mortadella082-del/Orchestra/releases/latest"><span data-t="dl.intel">Intel Mac</span> <span class="dl-versione"></span></a>
+          </div>
+          <span class="dl-suggerimento" data-t="dl.chip">Not sure which? Menu Apple → “About This Mac”: “Chip Apple M…” or “Processor Intel”.</span>
+        </div>
+      </div>
+      <!-- Obsidian: facoltativo ma consigliato; versione e file arrivano dalle sue release ufficiali (pagina.js) -->
+      <aside class="obs rivela" id="obsidian" aria-labelledby="obs-titolo">
+        <div class="obs-testo">
+          <p class="obs-etichetta" data-t="obs.etichetta">Optional, but recommended</p>
+          <h3 id="obs-titolo" data-t="obs.titolo">Connect Obsidian and your agents remember.</h3>
+          <p data-t="obs.sotto">Orchestra works on its own too, in any folder. With a vault from Obsidian, a free notes app, yesterday's work helps tomorrow's.</p>
+          <a class="dl-azione" id="obs-scarica" href="https://obsidian.md/download" target="_blank" rel="noopener"><span data-t="obs.scarica">Download Obsidian</span> <span class="dl-versione" id="obs-versione"></span></a>
+        </div>
+        <ul class="obs-motivi">
+          <li><b data-t="obs.1.t">Second brain</b><span data-t="obs.1.d">Agents collect what they learn in linked notes. You browse and correct them.</span></li>
+          <li><b data-t="obs.2.t">Memory per project</b><span data-t="obs.2.d">Each folder keeps its own decisions and open points. The next task starts from there, not from zero.</span></li>
+          <li><b data-t="obs.3.t">One notebook for the team</b><span data-t="obs.3.d">Everyone reads the same memory, the lead updates it at the end. It all stays on your PC.</span></li>
+        </ul>
+      </aside>
+      <details class="dl-aiuto">
+        <summary data-t="dl.avviso.t">A security warning on first launch?</summary>
+        <p data-t-html="dl.avviso.d">That's normal for independent apps that aren't signed yet. <b>Windows:</b> “More info” → “Run anyway”. <b>macOS:</b> right-click the app → “Open” → “Open”. Every file has its SHA-256 fingerprint on the release page.</p>
+      </details>
+    </section>
+
+    <!-- 5. Prezzi -->
+    <section class="prezzi" id="prezzi" aria-labelledby="prezzi-titolo">
+      <header class="sezione-testa">
+        <p class="occhiello" data-t="pr.occhiello">Pricing</p>
+        <h2 id="prezzi-titolo" data-t="pr.titolo">Start free. Go Pro when the mix grows.</h2>
+      </header>
+      <div class="periodo" role="group" aria-label="Billing period">
+        <button type="button" data-periodo="mese" aria-pressed="false" data-t="pr.mese">Monthly</button>
+        <button type="button" data-periodo="anno" aria-pressed="true"><span data-t="pr.anno">Yearly</span> <em data-t="pr.risparmio">−26%</em></button>
+      </div>
+      <div class="piani">
+        <article class="piano">
+          <h3 data-t="pr.free.n">Free</h3>
+          <p class="piano-prezzo"><b>€0</b></p>
+          <p class="piano-sotto" data-t="pr.free.s">The first 2 days everything is unlocked, then these limits.</p>
+          <ul>
+            <li data-t-html="pr.free.1">Up to <b>3 agents</b> active</li>
+            <li data-t-html="pr.free.2"><b>2 tasks</b> a day</li>
+            <li data-t="pr.free.3">Data Flow and the Mix</li>
+            <li data-t="pr.free.4">Automatic updates</li>
+          </ul>
+          <a class="bottone chiaro" href="#download" data-t="pr.free.cta">Download free</a>
+        </article>
+        <article class="piano pro">
+          <span class="piano-badge" data-t="pr.pro.badge">Complete</span>
+          <h3>Pro</h3>
+          <p class="piano-prezzo"><b id="prezzo-pro">€89</b><span id="prezzo-per" data-t="pr.anno.per">/year</span></p>
+          <p class="piano-sotto" id="prezzo-sotto" data-t="pr.pro.s.anno">Just €7.42 a month, billed once a year.</p>
+          <ul>
+            <li data-t-html="pr.pro.1"><b>Unlimited agents</b></li>
+            <li data-t-html="pr.pro.2"><b>Unlimited tasks</b></li>
+            <li data-t="pr.pro.3">Team tasks with every model</li>
+            <li data-t="pr.pro.4">License key for your computers</li>
+          </ul>
+          <a class="bottone" id="compra" aria-disabled="true" data-t="pr.presto">Coming soon</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Domande -->
+    <section class="faq" id="faq" aria-labelledby="faq-titolo">
+      <h2 id="faq-titolo" data-t="faq.titolo">Questions</h2>
+      <details><summary data-t="faq.7.d">How does the free trial work?</summary><p data-t="faq.7.r">From the first launch you get 2 days with unlimited agents and tasks. No sign-up and no card. Then the free plan stays: 3 agents and 2 tasks a day. Reinstalling doesn't restart the trial: the app keeps a small note on your computer with the start date and today's tasks.</p></details>
+      <details><summary data-t="faq.1.d">Do I need subscriptions or API keys?</summary><p data-t="faq.1.r">You use what you already have: a Claude Code subscription, an API key, or free models on your PC with Ollama or LM Studio. With no model at all, Orchestra prepares the prompts for you to paste by hand.</p></details>
+      <details><summary data-t="faq.2.d">Do my files end up on your server?</summary><p data-t="faq.2.r">No. Orchestra runs on your computer. Internet is only needed by the models you choose, to check for updates and to activate the Pro key.</p></details>
+      <details><summary data-t="faq.6.d">Do I need Obsidian?</summary><p data-t="faq.6.r">No. Orchestra works in any folder and notes are plain text files. We recommend it because a vault gives your agents a memory for each project, and Obsidian makes it easy to browse. It's a free app, independent from us: you can connect it later too.</p></details>
+      <details><summary data-t="faq.3.d">When does Pro arrive, and how do I activate it?</summary><p data-t="faq.3.r">Pro isn't on sale yet. When it is, you'll get a key by email: in the app press “Free” at the top and paste it. It activates in seconds and then works offline too.</p></details>
+      <details><summary data-t="faq.4.d">Can I use it on more than one computer?</summary><p data-t="faq.4.r">Yes, the key works on your computers up to the limit shown at purchase. To move it, deactivate it from the app on the old PC.</p></details>
+      <details><summary data-t="faq.5.d">What happens if I cancel?</summary><p data-t="faq.5.r">Pro stays active until the end of the paid period, then the app goes back to the free plan. Your data and settings stay where they are.</p></details>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <p>© 2026 Orchestra</p>
+    <nav aria-label="Legal">
+      <a href="https://github.com/mortadella082-del/Orchestra/blob/master/sito/LICENSE.md" data-t="piede.licenza">License</a>
+      <a href="https://github.com/mortadella082-del/Orchestra/releases" data-t="piede.versioni">All versions</a>
+      <a href="../privacy.html#english" data-t="piede.privacy">Privacy</a>
+      <button type="button" id="cookie" data-t="piede.cookie" hidden>Cookies</button>
+    </nav>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="../miscuglio.js"></script>
+  <script src="../pagina.js"></script>
+  <script src="../statistiche.js"></script>
+</body>
+</html>

@@ -3,21 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orchestra — i tuoi agenti AI, in un villaggio</title>
-  <meta name="description" content="Orchestra fa lavorare insieme Claude, Ollama, OpenCode e gli altri modelli che hai già, come un villaggio sul tuo PC. Gratis per iniziare, Windows e macOS.">
+  <title>Orchestra: Claude, Ollama e altri agenti AI in squadra</title>
+  <meta name="description" content="App gratis per Windows e macOS che fa lavorare insieme Claude, Ollama, OpenCode e i modelli AI che hai già. Gira sul tuo PC, senza registrazione.">
+  <link rel="canonical" href="https://mortadella082-del.github.io/Orchestra/">
+  <link rel="alternate" hreflang="it" href="https://mortadella082-del.github.io/Orchestra/">
+  <link rel="alternate" hreflang="en" href="https://mortadella082-del.github.io/Orchestra/en/">
+  <link rel="alternate" hreflang="x-default" href="https://mortadella082-del.github.io/Orchestra/en/">
   <meta name="theme-color" content="#f4f7fb">
-  <meta property="og:title" content="Orchestra — i tuoi agenti AI, in un villaggio">
-  <meta property="og:description" content="Mescoli i modelli, loro esplorano, lavorano, si controllano e consegnano. Sul tuo PC.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orchestra">
+  <meta property="og:url" content="https://mortadella082-del.github.io/Orchestra/">
+  <meta property="og:title" content="Orchestra: Claude, Ollama e altri agenti AI in squadra">
+  <meta property="og:description" content="App gratis per Windows e macOS che fa lavorare insieme Claude, Ollama, OpenCode e i modelli AI che hai già. Gira sul tuo PC, senza registrazione.">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://mortadella082-del.github.io/Orchestra/img/social-it.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "name": "Orchestra", "url": "https://mortadella082-del.github.io/Orchestra/" },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Orchestra",
+        "description": "App gratis per Windows e macOS che fa lavorare insieme Claude, Ollama, OpenCode e i modelli AI che hai già. Gira sul tuo PC, senza registrazione.",
+        "url": "https://mortadella082-del.github.io/Orchestra/",
+        "inLanguage": "it",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS",
+        "downloadUrl": "https://github.com/mortadella082-del/Orchestra/releases/latest",
+        "screenshot": "https://mortadella082-del.github.io/Orchestra/img/app-it.webp",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stile.css">
   <script>
-    // prima del primo disegno: lingua scelta, movimento ridotto, velo di caricamento
+    // prima del primo disegno: movimento ridotto, velo di caricamento
     (function () {
-      var l = localStorage.getItem("bp-lingua") || ((navigator.language || "it").slice(0, 2) === "it" ? "it" : "en");
-      document.documentElement.lang = l;
       var h = document.documentElement;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("ridotto");
       else {
@@ -28,6 +58,7 @@
   </script>
 </head>
 <body>
+  <a class="altra-lingua" id="altra-lingua" href="en/" hreflang="en" lang="en" hidden>Read this page in English</a>
 
   <!-- Caricamento: copre la pagina; il Miscuglio è quello dell'hero, sta sopra a questo velo -->
   <div id="loader" class="loader" aria-hidden="true"><p data-t="loader">Caricamento…</p></div>
@@ -43,7 +74,7 @@
       </ul>
     </nav>
     <div class="pillola pillola-dx">
-      <button class="lingua" id="lingua" type="button" aria-label="Lingua / Language"><b data-l="it">IT</b><span>·</span><b data-l="en">EN</b></button>
+      <a class="lingua" href="en/" hreflang="en" aria-label="Read in English"><b data-l="it">IT</b><span>·</span><b data-l="en">EN</b></a>
       <a class="chip" href="#download" data-t="cta.scarica">Scarica gratis</a>
     </div>
   </header>
@@ -56,9 +87,9 @@
       <div class="hero-contenuto">
         <h1 class="titolone"><span class="maschera"><span class="riga" data-t-html="hero.titolo">Dirigi<br>i tuoi agenti</span></span></h1>
         <div class="hero-col">
-          <p class="sottotitolo" data-t="hero.sotto">Claude, Ollama, OpenCode e gli altri modelli che hai già lavorano insieme, come un villaggio. Sul tuo PC.</p>
+          <p class="sottotitolo" data-t="hero.sotto">Claude, Ollama, OpenCode e gli altri modelli che hai già lavorano insieme, come un miscuglio. Sul tuo PC.</p>
           <a class="bottone" href="#download"><span data-t="cta.inizia">Scarica gratis</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg></a>
-          <p class="hero-nota" data-t="hero.nota">Windows · macOS · funziona offline</p>
+          <p class="hero-nota" data-t="hero.nota">Windows · macOS · 2 giorni con tutto sbloccato</p>
         </div>
       </div>
     </section>
@@ -73,6 +104,10 @@
         <li class="rivela"><b data-t="p3.t">I tuoi dati restano tuoi</b><span data-t="p3.d">Gira sul tuo computer, lavora nella cartella che scegli tu, nessun cloud nostro. Le chiavi non escono mai.</span></li>
         <li class="rivela"><b data-t="p4.t">Nessuna azione a sorpresa</b><span data-t="p4.d">Ogni lancio passa da una conferma che dice cosa succederà. Si fermano solo i processi avviati dall'app.</span></li>
       </ul>
+      <figure class="vetrina rivela">
+        <img src="img/app-it.webp" width="1440" height="900" loading="lazy" alt="La schermata principale di Orchestra: i compiti, il Data Flow degli agenti e la squadra">
+        <figcaption data-t="vetrina.didascalia">Data Flow: chi sta lavorando, a cosa, e cosa passa al prossimo. Qui con il traffico simulato.</figcaption>
+      </figure>
     </section>
 
     <!-- 4. Download -->
@@ -83,7 +118,7 @@
         <p class="sezione-sotto" data-t="dl.sotto">Gratis per iniziare, senza registrazione. Si aggiorna da solo a ogni nuova versione.</p>
       </header>
       <div class="dl-griglia">
-        <a class="dl-carta" id="dl-win" href="https://github.com/mortadella082-del/beanpoles/releases/latest" data-os="win">
+        <a class="dl-carta" id="dl-win" href="https://github.com/mortadella082-del/Orchestra/releases/latest" data-os="win">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
           <span class="dl-nome">Windows</span><span class="dl-det" data-t="dl.win">Windows 10 e 11 · installer .exe</span>
           <span class="dl-azione"><span data-t="dl.scarica">Scarica</span> <span class="dl-versione"></span></span>
@@ -92,8 +127,8 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
           <span class="dl-nome">macOS</span><span class="dl-det" data-t="dl.mac">Scegli il tuo Mac · .dmg</span>
           <div class="dl-azioni">
-            <a class="dl-azione" id="dl-mac-arm" href="https://github.com/mortadella082-del/beanpoles/releases/latest"><span data-t="dl.arm">Apple Silicon (M1–M4)</span> <span class="dl-versione"></span></a>
-            <a class="dl-azione" id="dl-mac-intel" href="https://github.com/mortadella082-del/beanpoles/releases/latest"><span data-t="dl.intel">Mac Intel</span> <span class="dl-versione"></span></a>
+            <a class="dl-azione" id="dl-mac-arm" href="https://github.com/mortadella082-del/Orchestra/releases/latest"><span data-t="dl.arm">Apple Silicon (M1–M4)</span> <span class="dl-versione"></span></a>
+            <a class="dl-azione" id="dl-mac-intel" href="https://github.com/mortadella082-del/Orchestra/releases/latest"><span data-t="dl.intel">Mac Intel</span> <span class="dl-versione"></span></a>
           </div>
           <span class="dl-suggerimento" data-t="dl.chip">Non sai quale hai? Menu Apple → «Informazioni su questo Mac»: «Chip Apple M…» o «Processore Intel».</span>
         </div>
@@ -122,7 +157,7 @@
     <section class="prezzi" id="prezzi" aria-labelledby="prezzi-titolo">
       <header class="sezione-testa">
         <p class="occhiello" data-t="pr.occhiello">Prezzi</p>
-        <h2 id="prezzi-titolo" data-t="pr.titolo">Inizia gratis. Passa a Pro quando il villaggio cresce.</h2>
+        <h2 id="prezzi-titolo" data-t="pr.titolo">Inizia gratis. Passa a Pro quando il miscuglio cresce.</h2>
       </header>
       <div class="periodo" role="group" aria-label="Periodo di fatturazione">
         <button type="button" data-periodo="mese" aria-pressed="false" data-t="pr.mese">Mensile</button>
@@ -132,11 +167,11 @@
         <article class="piano">
           <h3 data-t="pr.free.n">Gratis</h3>
           <p class="piano-prezzo"><b>€0</b></p>
-          <p class="piano-sotto" data-t="pr.free.s">Per conoscere il villaggio.</p>
+          <p class="piano-sotto" data-t="pr.free.s">I primi 2 giorni è tutto sbloccato, poi valgono questi limiti.</p>
           <ul>
             <li data-t-html="pr.free.1">Fino a <b>3 agenti</b> attivi</li>
             <li data-t-html="pr.free.2"><b>2 compiti</b> al giorno</li>
-            <li data-t="pr.free.3">Villaggio 3D, Data Flow e Miscuglio</li>
+            <li data-t="pr.free.3">Data Flow e Miscuglio</li>
             <li data-t="pr.free.4">Aggiornamenti automatici</li>
           </ul>
           <a class="bottone chiaro" href="#download" data-t="pr.free.cta">Scarica gratis</a>
@@ -160,10 +195,11 @@
     <!-- 6. Domande -->
     <section class="faq" id="faq" aria-labelledby="faq-titolo">
       <h2 id="faq-titolo" data-t="faq.titolo">Domande</h2>
+      <details><summary data-t="faq.7.d">Come funziona la prova gratuita?</summary><p data-t="faq.7.r">Dal primo avvio hai 2 giorni con agenti e compiti illimitati, senza registrazione e senza carta. Poi resta il piano gratuito: 3 agenti e 2 compiti al giorno. Reinstallare non fa ripartire la prova: l'app tiene sul tuo computer una piccola nota con la data di inizio e i compiti del giorno.</p></details>
       <details><summary data-t="faq.1.d">Mi servono abbonamenti o chiavi API?</summary><p data-t="faq.1.r">Usi quello che hai già: l'abbonamento a Claude Code, una chiave API, oppure modelli gratuiti sul tuo PC con Ollama o LM Studio. Senza nessun modello, Orchestra prepara i testi da incollare a mano.</p></details>
       <details><summary data-t="faq.2.d">I miei file finiscono su un vostro server?</summary><p data-t="faq.2.r">No. Orchestra gira sul tuo computer. Internet serve solo ai modelli che scegli tu, a controllare gli aggiornamenti e ad attivare la chiave Pro.</p></details>
       <details><summary data-t="faq.6.d">Devo avere Obsidian?</summary><p data-t="faq.6.r">No. Orchestra lavora in qualsiasi cartella e le note sono normali file di testo. Te lo consigliamo perché un vault dà agli agenti una memoria per ogni progetto, e con Obsidian la sfogli comodamente. È un'app gratuita e indipendente da noi: puoi collegarla anche più avanti.</p></details>
-      <details><summary data-t="faq.3.d">Come attivo Pro?</summary><p data-t="faq.3.r">Dopo l'acquisto ricevi una chiave via email. Nell'app premi «Gratis» in alto e incollala: si attiva in pochi secondi e poi funziona anche offline.</p></details>
+      <details><summary data-t="faq.3.d">Quando arriva Pro e come si attiva?</summary><p data-t="faq.3.r">Pro non è ancora in vendita. Quando lo sarà, riceverai una chiave via email: nell'app premi «Gratis» in alto e incollala. Si attiva in pochi secondi e poi funziona anche offline.</p></details>
       <details><summary data-t="faq.4.d">Posso usarlo su più computer?</summary><p data-t="faq.4.r">Sì, la chiave vale per i tuoi computer fino al limite indicato nell'acquisto. Per spostarla, disattivala dall'app sul vecchio PC.</p></details>
       <details><summary data-t="faq.5.d">Se disdico cosa succede?</summary><p data-t="faq.5.r">Pro resta attivo fino alla fine del periodo pagato, poi l'app torna al piano gratuito. I tuoi dati e le tue impostazioni restano dove sono.</p></details>
     </section>
@@ -172,8 +208,10 @@
   <footer class="piede">
     <p>© 2026 Orchestra</p>
     <nav aria-label="Note legali">
-      <a href="https://github.com/mortadella082-del/beanpoles/blob/master/sito/LICENSE.md" data-t="piede.licenza">Licenza d'uso</a>
-      <a href="https://github.com/mortadella082-del/beanpoles/releases" data-t="piede.versioni">Tutte le versioni</a>
+      <a href="https://github.com/mortadella082-del/Orchestra/blob/master/sito/LICENSE.md" data-t="piede.licenza">Licenza d'uso</a>
+      <a href="https://github.com/mortadella082-del/Orchestra/releases" data-t="piede.versioni">Tutte le versioni</a>
+      <a href="privacy.html" data-t="piede.privacy">Privacy</a>
+      <button type="button" id="cookie" data-t="piede.cookie" hidden>Cookie</button>
     </nav>
   </footer>
 
@@ -181,5 +219,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="miscuglio.js"></script>
   <script src="pagina.js"></script>
+  <script src="statistiche.js"></script>
 </body>
 </html>

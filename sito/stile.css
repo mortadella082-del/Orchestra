@@ -253,3 +253,27 @@ main { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------------------------------------------------------------- schermata dell'app, altra lingua, consenso, privacy */
+.vetrina { max-width: calc(1180 * var(--u)); margin: calc(120 * var(--u)) auto 0; position: relative; z-index: 2; }
+.vetrina img { width: 100%; border-radius: calc(20 * var(--u)); box-shadow: 0 30px 80px -30px rgba(17, 20, 24, 0.45); }
+.vetrina figcaption { margin-top: 14px; text-align: center; font-size: max(13px, calc(15 * var(--u))); color: var(--ink-3); text-wrap: balance; }
+.altra-lingua { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 30; padding: 12px 20px; border-radius: 99px; background: var(--cta); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.altra-lingua:hover { background: var(--cta-hover); }
+.altra-lingua[hidden] { display: none; }
+.consenso { position: fixed; left: 20px; right: 20px; bottom: 20px; z-index: 40; max-width: 460px; padding: 18px 20px; border-radius: 18px; background: var(--carta); box-shadow: 0 0 0 1px var(--linea), 0 20px 50px -20px rgba(17, 20, 24, 0.4); font-size: 14px; }
+.consenso a { text-decoration: underline; }
+.consenso div { display: flex; gap: 10px; margin-top: 14px; }
+.consenso button { flex: 1; min-height: 44px; border-radius: 99px; background: var(--cta); color: #fff; font-weight: 500; }
+.consenso button:hover { background: var(--cta-hover); }
+.piede button:hover { color: var(--ink); }
+.testo { max-width: 68ch; margin: 0 auto; padding: 40px 20px 80px; color: var(--ink-2); }
+.testo h1 { margin: 24px 0 12px; font: 600 34px/1.15 "Inter Tight"; color: var(--ink); letter-spacing: -0.02em; }
+.testo h2 { margin: 28px 0 8px; font: 600 20px/1.3 "Inter Tight"; color: var(--ink); }
+.testo p { margin-bottom: 12px; }
+.testo a { text-decoration: underline; }
+.testo hr { margin: 48px 0; border: 0; border-top: 1px solid var(--linea); }
+@media (max-width: 820px) {
+  .vetrina { margin-top: 48px; padding: 0 20px; overflow-x: auto; }
+  .vetrina img { border-radius: 10px; }
+}
